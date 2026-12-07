@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { INTRO_REPLAY_EVENT } from "@/components/hero/heroIntroConfig";
 import { siteConfig } from "@/content/site";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -17,14 +20,20 @@ export function Header() {
 
   return (
     <header
+      data-scrolled={scrolled}
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
-        scrolled
+        scrolled || pathname.startsWith("/organization/people/")
           ? "border-b border-white/10 bg-deep/90 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
       <div className="container-wide flex h-[72px] items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/#intro" className="flex items-center gap-3" aria-label={pathname==="/"?"重播社团入场动画":"前往社团首页"}
+          onClick={event=>{
+            if(pathname!=="/" || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+            event.preventDefault();
+            window.dispatchEvent(new Event(INTRO_REPLAY_EVENT));
+          }}>
           <Image
             src="/assets/club-logo.jpg"
             alt="兰州大学AI探索者联盟"
@@ -33,8 +42,8 @@ export function Header() {
             className="h-10 w-10 rounded-full object-cover ring-2 ring-white/10"
             priority
           />
-          <div className="hidden sm:block">
-            <p className="text-sm font-semibold text-white">AI 探索者联盟</p>
+          <div className="site-brand-copy hidden sm:block">
+            <p data-brand-wordmark className="w-fit text-sm font-semibold text-white">兰州大学 AI 探索者联盟</p>
             <p className="max-w-[12rem] text-[10px] leading-snug tracking-[0.04em] text-white/45">
               {siteConfig.nameEn}
             </p>
@@ -46,7 +55,8 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 text-sm text-white/65 transition-colors hover:bg-white/8 hover:text-white"
+              aria-current={(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) ? "page" : undefined}
+              className="rounded-full px-4 py-2.5 text-sm aria-[current=page]:bg-white/12 aria-[current=page]:text-white text-white/75 transition-colors hover:bg-white/8 hover:text-white"
             >
               {item.label}
             </Link>
@@ -68,9 +78,10 @@ export function Header() {
 }
 
 function MobileNav() {
+  const pathname = usePathname();
   return (
-    <details className="relative xl:hidden">
-      <summary className="flex h-10 w-10 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-full border border-white/15 text-white [&::-webkit-details-marker]:hidden">
+    <details key={pathname} className="relative xl:hidden">
+      <summary className="flex h-11 w-11 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-full border border-white/15 text-white [&::-webkit-details-marker]:hidden">
         <span className="h-0.5 w-4 rounded-full bg-current" />
         <span className="h-0.5 w-4 rounded-full bg-current" />
         <span className="sr-only">打开菜单</span>
@@ -83,6 +94,8 @@ function MobileNav() {
           <Link
             key={item.href}
             href={item.href}
+            aria-current={(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) ? "page" : undefined}
+            onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
             className="block rounded-xl px-4 py-3 text-sm text-white/75 transition-colors hover:bg-white/8 hover:text-white"
           >
             {item.label}

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { BackgroundMotion } from "@/components/ui/BackgroundMotion";
 import Image from "next/image";
-import { siteConfig } from "@/content/site";
+import { affiliatedCollege, siteConfig } from "@/content/site";
 export function Footer() {
   return (
     <footer className="bg-deep text-white/60">
@@ -74,15 +75,16 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs md:flex-row">
+          <BackgroundMotion />
           <p>© {new Date().getFullYear()} {siteConfig.name}</p>
           <p>
             <a
-              href="https://xxxy.lzu.edu.cn/"
+              href={affiliatedCollege.href}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-white/80"
             >
-              兰州大学 · 信息科学与工程学院
+              {affiliatedCollege.label}
             </a>
           </p>
         </div>

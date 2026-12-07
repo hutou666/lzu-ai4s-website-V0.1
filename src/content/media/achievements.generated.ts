@@ -42,5 +42,21 @@ export const achievementsGallery: AchievementsGalleryItem[] = [
   {
     "src": "/assets/page-photos/achievements/09-2026 第二届百度秒哒杯人工智能通识应用大赛 最具潜力奖.png",
     "caption": "09-2026 第二届百度秒哒杯人工智能通识应用大赛 最具潜力奖"
+  },
+  {
+    "src": "/assets/page-photos/achievements/10-兰州大学A级社团.png",
+    "caption": "10-兰州大学A级社团"
+  },
+  {
+    "src": "/assets/page-photos/achievements/11-具身智能赛道高校组一等奖.jpg",
+    "caption": "11-具身智能赛道高校组一等奖"
+  },
+  {
+    "src": "/assets/page-photos/achievements/12-AI技术启航秋季项目化活动立项.png",
+    "caption": "12-AI技术启航秋季项目化活动立项"
+  },
+  {
+    "src": "/assets/page-photos/achievements/13-中国算谷人工智能大赛三等奖名单.png",
+    "caption": "13-中国算谷人工智能大赛三等奖名单"
   }
 ];

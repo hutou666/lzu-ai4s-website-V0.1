@@ -34,3 +34,18 @@ export function useScrollEffectsEnabled(): boolean {
 
   return mounted && !simple;
 }
+const systemMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeSystemMotion(notify: () => void) {
+  const media = window.matchMedia(systemMotionQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
+
+export function useSystemReducedMotion() {
+  return useSyncExternalStore(
+    subscribeSystemMotion,
+    () => window.matchMedia(systemMotionQuery).matches,
+    () => false,
+  );
+}

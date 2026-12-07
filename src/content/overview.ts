@@ -2,7 +2,7 @@ import { ENGLISH_NAME } from "./site";
 
 export const overviewData = {
   intro:
-    `兰州大学 AI 探索者联盟（${ENGLISH_NAME}）依托信息科学与工程学院及重点实验室资源，秉承「学习、分享、创新」理念，为在校学生和热爱科技创新的同学提供 AI 学习、交流、科研、竞赛与项目实践平台，探索人工智能与科学研究的交叉点。`,
+    `兰州大学 AI 探索者联盟（${ENGLISH_NAME}）挂靠人工智能学院，依托重点实验室资源，秉承「学习、分享、创新」理念，为在校学生和热爱科技创新的同学提供 AI 学习、交流、科研、竞赛与项目实践平台，探索人工智能与科学研究的交叉点。`,
   membership: {
     total: 1056,
     undergrad: { count: 978, percent: 92.6, label: "本科生" },

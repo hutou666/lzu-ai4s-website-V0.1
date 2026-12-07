@@ -144,9 +144,11 @@ function importCohort(defaults, cohortConfig, { quiet = false } = {}) {
       added += 1;
     }
 
-    if (!person.avatar) {
-      person.avatar = `/assets/organization-people/${cohortId}/${person.slug}.jpg`;
-    }
+    const defaultAvatar = `/assets/organization-people/${cohortId}/${person.slug}.jpg`;
+    const avatar = person.avatar || defaultAvatar;
+    person.avatar = avatar.startsWith("/assets/organization-people/") && !fs.existsSync(path.join(root, "public", avatar))
+      ? ""
+      : avatar;
 
     imported.push(person);
   }

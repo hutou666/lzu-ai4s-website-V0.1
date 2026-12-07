@@ -1,3 +1,5 @@
+import { affiliatedCollege } from "./site";
+
 export interface Partner {
   id: string;
   name: string;
@@ -7,6 +9,13 @@ export interface Partner {
 }
 
 export const partners: Partner[] = [
+  {
+    id: "lzu-ai",
+    name: affiliatedCollege.label,
+    logo: "/assets/partners/lzu-ai.png",
+    logoWidth: 100,
+    logoHeight: 100,
+  },
   {
     id: "lzu-sie",
     name: "兰州大学信息科学与工程学院",

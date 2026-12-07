@@ -4,6 +4,7 @@ import Image from "next/image";
 
 interface NewsCoverImageProps {
   src?: string;
+  fit?: "contain" | "cover";
   alt: string;
   aspect?: string;
   className?: string;
@@ -13,12 +14,15 @@ interface NewsCoverImageProps {
 
 export function NewsCoverImage({
   src,
+  fit = "cover",
   alt,
   aspect = "aspect-[16/10]",
   className = "",
   priority = false,
   placeholder = false,
 }: NewsCoverImageProps) {
+  if (!src) return null;
+
   return (
     <div
       className={`relative overflow-hidden bg-gradient-to-br from-brand-700/10 to-brand-400/5 ${aspect} ${className}`}
@@ -30,7 +34,7 @@ export function NewsCoverImage({
           fill
           priority={priority}
           unoptimized
-          className="object-cover"
+          className={fit === "contain" ? "object-contain" : "object-cover"}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       ) : (

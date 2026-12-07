@@ -9,6 +9,7 @@ const clubSrc = path.join(root, "素材", "lzu-ai4s-logos", "club-logo");
 const clubDstDir = path.join(root, "public", "assets");
 
 const PARTNER_FILES = [
+  { name: "lzu-ai", ext: "png" },
   { name: "lzu-sie", ext: "svg" },
   { name: "bytedance", ext: "svg" },
   { name: "china-mobile", ext: "svg" },

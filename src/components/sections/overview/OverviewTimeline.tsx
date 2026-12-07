@@ -31,12 +31,6 @@ export function HistoryHeading({
   progress: MotionValue<number>;
   yearRange: string;
 }) {
-  const opacity = useTransform(progress, (p) => {
-    if (p < 0.04) return 0.35 + (p / 0.04) * 0.45;
-    if (p < 0.14) return 0.8 + ((p - 0.04) / 0.1) * 0.2;
-    return 1;
-  });
-
   const y = useTransform(progress, (p) => {
     if (p < 0.14) return 20 * (1 - p / 0.14);
     return 0;
@@ -49,7 +43,7 @@ export function HistoryHeading({
 
   return (
     <motion.div
-      style={{ opacity, y }}
+      style={{ y }}
       className="relative border-b border-border/60 pb-5 md:pb-6"
     >
       <div className="flex items-end justify-between gap-6">
@@ -114,7 +108,7 @@ function TimelineNode({
   const ringOpacity = useTransform(progress, (p) => (p >= start && p < peak + 0.04 ? 1 : 0));
 
   const dotBg = useTransform(progress, (p) =>
-    p >= start ? "oklch(0.48 0.17 265)" : "oklch(0.92 0.01 265)"
+    p >= start ? "#33363b" : "oklch(0.92 0.01 265)"
   );
 
   const [year, month] = date.includes(".") ? date.split(".") : [date, ""];
@@ -250,7 +244,7 @@ export function TimelineGalleryCard({
 
   const borderColor = useTransform(progress, (p) =>
     p >= start && p < end + 0.02
-      ? "oklch(0.48 0.17 265 / 0.5)"
+      ? "#60626880"
       : "oklch(0.9 0.01 265 / 0.65)"
   );
 
@@ -267,13 +261,13 @@ export function TimelineGalleryCard({
         style={{ opacity: topBarOpacity }}
         aria-hidden
       />
-      <div className="relative aspect-[4/5] bg-surface-alt">
+      <div className="relative aspect-[4/3] bg-surface-alt">
         {item.src ? (
           <Image
             src={item.src}
             alt={item.caption}
             fill
-            className="object-cover"
+            className="object-contain"
             sizes="260px"
             unoptimized
           />

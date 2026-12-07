@@ -59,7 +59,7 @@ function ClubSection() {
   const { club } = joinPage;
 
   return (
-    <section id="club" className="scroll-mt-24 bg-surface section-padding">
+    <section id="club" className="field-surface scroll-mt-24 bg-surface section-padding"><SectionDecor variant="light"/>
       <div className="container-wide">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
           <FadeIn>
@@ -112,103 +112,20 @@ function ClubSection() {
 
 function ResearchSection() {
   const { research } = joinPage;
-
-  return (
-    <section id="research" className="relative scroll-mt-24 overflow-hidden bg-deep section-padding">
-      <SectionDecor variant="dark" />
-      <div className="container-wide relative">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
-          <FadeIn>
-            <SectionLabel dark>Research</SectionLabel>
-            <h2 className="mt-3 section-title text-white">{research.title}</h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/55">{research.subtitle}</p>
-            <p className="mt-3 text-sm text-white/40">{research.formNote}</p>
-
-            <div className="mt-8 space-y-3">
-              {research.directions.map((d) => (
-                <div
-                  key={d.id}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 backdrop-blur-sm"
-                >
-                  <p className="text-sm font-medium text-white">{d.name}</p>
-                  <p className="mt-0.5 text-[11px] text-brand-400">{d.partner}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-white/45">{d.summary}</p>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.12}>
-            <ResearchApplicationPanel />
-          </FadeIn>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ResearchApplicationPanel() {
-  const { research } = joinPage;
-  const hasFormUrl = Boolean(research.applicationFormUrl);
-
-  return (
-    <div className="rounded-3xl border border-white/12 bg-white/[0.05] p-6 backdrop-blur-md md:p-8">
-      <h3 className="text-lg font-semibold text-white">科研方向报名</h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/45">
-        报名通过腾讯问卷、飞书表单等第三方平台收集，无需在本站填写或提交个人信息。
-      </p>
-
-      <ul className="mt-6 space-y-3 text-sm text-white/55">
-        <li className="flex gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600/20 text-xs font-semibold text-brand-300">
-            1
-          </span>
-          <span>点击下方按钮，在新页面打开在线报名表</span>
-        </li>
-        <li className="flex gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600/20 text-xs font-semibold text-brand-300">
-            2
-          </span>
-          <span>如实填写基本信息、意向方向与可投入时间</span>
-        </li>
-        <li className="flex gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600/20 text-xs font-semibold text-brand-300">
-            3
-          </span>
-          <span>提交后等待科研部联系，一般 3–5 个工作日内回复</span>
-        </li>
-      </ul>
-
-      {hasFormUrl ? (
-        <a
-          href={research.applicationFormUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-sky px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-sky/20 transition-all hover:bg-accent-sky/90 sm:w-auto"
-        >
-          {research.applicationFormLabel}
-          <span aria-hidden>↗</span>
-        </a>
-      ) : (
-        <div className="mt-8 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-5 py-5">
-          <p className="text-sm font-medium text-white/80">在线报名表链接待配置</p>
-          <p className="mt-2 text-xs leading-relaxed text-white/45">
-            请联系社团获取最新报名入口，或发送邮件至{" "}
-            <a href={`mailto:${research.fallbackContact}`} className="text-brand-400 hover:text-brand-300">
-              {research.fallbackContact}
-            </a>
-          </p>
-        </div>
-      )}
+  return <section id="research" className="field-surface scroll-mt-20 bg-deep py-16 text-white md:py-24"><SectionDecor variant="dark-deep"/><div className="editorial-wrap direction-callout">
+    <div><h2 className="editorial-heading">{research.title}</h2>
+      <p className="editorial-prose mt-6 text-white/75">在报名表中填写意向方向、个人基础和可投入的时间。科研部一般会在 3–5 个工作日内联系你。</p>
+      <Link className="editorial-link mt-4" href="/projects/#research-directions">比较四个科研方向 <span aria-hidden>→</span></Link>
     </div>
-  );
+    <a className="action-ink on-dark" href={research.applicationFormUrl || `mailto:${research.fallbackContact}`}>{research.applicationFormUrl ? research.applicationFormLabel : "联系科研部"} <span aria-hidden>↗</span></a>
+  </div></section>;
 }
 
 function PartnerSection() {
   const { partner } = joinPage;
 
   return (
-    <section id="partner" className="scroll-mt-24 bg-gradient-to-b from-surface-alt to-white section-padding">
+    <section id="partner" className="field-surface scroll-mt-24 bg-gradient-to-b from-surface-alt to-white section-padding"><SectionDecor variant="light-alt"/>
       <div className="container-wide">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">

@@ -6,20 +6,69 @@ export interface Achievement {
   date: string;
   level: string;
   type: AchievementType;
+  awardCount?: number;
   issuer: string;
   imageCaption: string;
   summary: string;
   highlights: string[];
   evidenceLabel: string;
+  evidenceUrl?: string;
 }
 
-export const achievementStats = [
-  { value: "9", label: "项成果条目", desc: "覆盖国家计划、校级荣誉、竞赛与媒体报道" },
-  { value: "3", label: "项校级示范/表彰", desc: "十佳指导教师、青年夜校示范项目、社团运营奖" },
-  { value: "4", label: "项竞赛获奖", desc: "含启元大赛全国第1名、桌面AI超算最具开发潜力奖等" },
-] as const;
-
 export const achievements: Achievement[] = [
+  {
+    id: "china-computing-valley-ai-2026",
+    title: "AI 探索者联盟两支队伍获中国算谷人工智能大赛三等奖",
+    date: "2026年12月6日",
+    level: "三等奖（两项）",
+    type: "competition",
+    awardCount: 2,
+    issuer: "2026年中国算谷人工智能大赛组委会",
+    imageCaption: "13-中国算谷人工智能大赛三等奖名单",
+    summary: "社团「岐黄算诊」团队凭国产算力算子开发与兼容数据分析平台获三等奖，「原声智鉴」团队凭基于说话人无关特征驱动的深度伪造攻防平台也获三等奖。",
+    highlights: ["岐黄算诊", "原声智鉴"],
+    evidenceLabel: "庆阳职业技术学院公布的三等奖名单",
+    evidenceUrl: "https://mp.weixin.qq.com/s/lUrOMSPTRNCemRbdy9jUKQ",
+  },
+  {
+    id: "autumn-training-project-2026",
+    title: "“AI技术启航”人工智能系列周训获校级项目化活动立项",
+    date: "2026年11月5日",
+    level: "学生社团项目化活动立项",
+    type: "campus",
+    issuer: "共青团兰州大学委员会",
+    imageCaption: "12-AI技术启航秋季项目化活动立项",
+    summary: "校团委将社团申报的“AI技术启航”——人工智能系列周训活动列入 2026 年秋季学期学生社团项目化活动立项名单，活动类型为学术科技类。",
+    highlights: ["秋季学期", "学术科技类", "人工智能周训"],
+    evidenceLabel: "校团委正式立项名单（第 1 页第 6 项）",
+    evidenceUrl: "https://tuanwei.lzu.edu.cn/tuanwei/upload/files/20261105/fe6617be90aa42919b9edc4afccb81b3.pdf",
+  },
+  {
+    id: "club-a-rating-2026",
+    title: "AI 探索者联盟获评兰州大学 A 级学生社团",
+    date: "2026年11月27日",
+    level: "校级 A 级社团",
+    type: "campus",
+    issuer: "共青团兰州大学委员会",
+    imageCaption: "10-兰州大学A级社团",
+    summary: "在兰州大学 2026 年学生社团分级考核中，AI 探索者联盟获评 A 级。注册名单将社团列为学术科技类，业务指导单位为人工智能学院。",
+    highlights: ["学生社团分级考核", "学术科技类"],
+    evidenceLabel: "2026 年分级考核合格予以注册名单（第 2 页）",
+    evidenceUrl: "https://tuanwei.lzu.edu.cn/tuanwei/upload/files/20261127/172eda2a6b1e451bbd082ad78179cdfa.pdf#page=2",
+  },
+  {
+    id: "hangzhou-embodied-ai-2026",
+    title: "“AI杭州 码动未来”大赛 AI+具身智能赛道高校组一等奖",
+    date: "2026年10月31日",
+    level: "高校组一等奖",
+    type: "competition",
+    issuer: "2026“AI杭州 码动未来”AI模型智能体创新大赛",
+    imageCaption: "11-具身智能赛道高校组一等奖",
+    summary: "曹正源带队以《毫厘之差——具身智能 VLA 接触执行校准引擎》参赛，获得 AI+具身智能赛道高校组一等奖。",
+    highlights: ["具身智能", "接触执行校准", "队长曹正源"],
+    evidenceLabel: "AI+具身智能赛道高校组获奖证书",
+    evidenceUrl: "/assets/page-photos/achievements/11-具身智能赛道高校组一等奖.jpg",
+  },
   {
     id: "youth-tech-club-support-plan-2026",
     title: "成功申报 2026 年全国青少年科技社团支持计划",
@@ -139,7 +188,26 @@ export const achievements: Achievement[] = [
   },
 ];
 
+export const achievementCategories: {value:AchievementType;label:string}[] = [
+  {value:"competition",label:"竞赛获奖"},{value:"campus",label:"校级荣誉与立项"},
+  {value:"national",label:"国家计划"},{value:"media",label:"媒体报道"}
+];
+
+export const competitionAwardCount = achievements
+  .filter(item=>item.type==="competition")
+  .reduce((total,item)=>total+(item.awardCount??1),0);
+
+export const achievementStats = [
+  { value: achievements.length, label: "项成果条目", desc: "国家计划、校级荣誉、竞赛与媒体报道" },
+  { value: achievements.filter((item) => item.type === "campus").length, label: "项校级荣誉与立项", desc: "社团评级、指导教师、周训课程与校园活动" },
+  { value: competitionAwardCount, label: "项竞赛获奖", desc: "涵盖具身智能、模型开发与人工智能应用" },
+];
+
 export const achievementTimeline = [
+  { date: "2026年12月", title: "中国算谷人工智能大赛", desc: "社团「岐黄算诊」「原声智鉴」两支队伍各获三等奖。" },
+  { date: "2026年11月", title: "获评 A 级学生社团", desc: "通过兰州大学学生社团年度分级考核。" },
+  { date: "2026年11月", title: "秋季周训获校级立项", desc: "“AI技术启航”列入学术科技类项目化活动名单。" },
+  { date: "2026年10月", title: "AI 模型智能体创新大赛", desc: "10 月 31 日，《毫厘之差》在杭州决赛中获 AI+具身智能赛道高校组一等奖。" },
   { date: "2026年8月", title: "启元人工智能大赛", desc: "九齿SKILL开发赛道获全国第1名。" },
   { date: "2026年", title: "百度秒哒杯", desc: "「智随访」获第二届人工智能通识应用大赛最具潜力奖。" },
   { date: "2026年7月", title: "桌面AI超算竞赛", desc: "「岐黄AI」获技嘉×英伟达最具开发潜力奖。" },

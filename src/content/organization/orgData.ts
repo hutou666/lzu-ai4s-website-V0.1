@@ -1,3 +1,4 @@
+import { departmentsData } from "./departmentsData";
 import { ENGLISH_NAME } from "@/content/site";
 
 export type OrgNodeType = "root" | "leader" | "department" | "researchGroup";
@@ -36,7 +37,7 @@ export const orgData = {
     description:
       "负责社团整体发展方向、重大决策与对外合作代表，统筹学院、实验室与产业资源对接。",
     responsibilities: ["发展战略制定", "重大资源协调", "对外合作代表", "核心骨干培养"],
-    leaderPlaceholder: "主要负责人占位",
+    leaderPlaceholder: "胡家瑞",
   },
   leader: {
     id: "leader",
@@ -45,7 +46,7 @@ export const orgData = {
     description:
       "负责社团日常运营管理、部门协调、项目优先级判断与成员成长路径设计，是组织运行的核心枢纽。",
     responsibilities: ["部门协调统筹", "项目优先级管理", "资源分配决策", "成员成长引导"],
-    leaderPlaceholder: "负责人占位",
+    leaderPlaceholder: "宋国庆",
   },
   departments: [
     {
@@ -86,7 +87,7 @@ export const orgCta = {
   body: "无论你希望参与活动组织、内容传播、科研训练、机器人实践，还是希望从零开始学习人工智能，都可以在 AI探索者联盟找到适合自己的位置。",
   buttons: [
     { label: "加入我们", href: "/join" },
-    { label: "查看周训课程", href: "/activities" },
+    { label: "阅读技术周训报道", href: "/news/?category=技术周训" },
     { label: "了解科研方向", href: "/projects" },
   ],
 } as const;
@@ -127,6 +128,7 @@ export function getOrgNodeById(id: string): OrgNode | undefined {
       type: "department",
       parent: dept.parent,
       description: dept.description,
+      leaderPlaceholder: departmentsData.find((d) => d.id === id)?.leaderPlaceholder,
     };
   }
 
@@ -135,6 +137,7 @@ export function getOrgNodeById(id: string): OrgNode | undefined {
     return {
       id: group.id,
       title: group.name,
+      leaderPlaceholder: group.id === "embodied-ai" ? "曹正源" : undefined,
       subtitle: "科研小组",
       type: "researchGroup",
       parent: group.parent,

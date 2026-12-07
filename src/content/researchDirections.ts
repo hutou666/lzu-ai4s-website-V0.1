@@ -12,6 +12,7 @@ export interface ResearchDirection {
   currentTasks: string;
   suitableMembers: string;
   leaderPlaceholder: string;
+  feature: { src: string; caption: string; newsSlug: string; linkLabel: string; intro: string };
   project: {
     slug: string;
     title: string;
@@ -49,6 +50,13 @@ export const researchDirections: ResearchDirection[] = [
     currentTasks: "训练数据构建、标注规范迭代、模型效果评测与项目交付",
     suitableMembers: "对大模型训练、数据处理与产业项目协作感兴趣，能坚持长期投入的同学",
     leaderPlaceholder: "抖音大模型训练方向负责人占位",
+    feature: {
+      src: "/assets/news/2026-03-18.jpg",
+      caption: "3 月 18 日，抖音校企合作项目首场对接会。",
+      newsSlug: "douyin-cooperation-briefing-1",
+      linkLabel: "阅读校企项目对接报道",
+      intro: "同一条训练数据，该怎样标注才算准确？小组从样本整理和标注规范入手，再用评测结果检查数据质量。",
+    },
     project: {
       slug: "douyin-llm-training",
       title: "抖音核心大模型训练项目",
@@ -79,7 +87,14 @@ export const researchDirections: ResearchDirection[] = [
     researchFocus: "人形机器人训练、数据采集与动作执行",
     currentTasks: "机器人动作采集、运动控制调试、校队选拔与竞赛备赛",
     suitableMembers: "对机器人、硬件调试与竞赛实践有热情，愿意长期训练的同学",
-    leaderPlaceholder: "具身智能方向负责人占位",
+    leaderPlaceholder: "曹正源",
+    feature: {
+      src: "/assets/events/2026-autumn/science-visit.jpg",
+      caption: "10 月 27 日，社团在科协调研期间展示人形机器人。",
+      newsSlug: "hangzhou-embodied-ai-2026",
+      linkLabel: "阅读杭州高校组一等奖报道",
+      intro: "让机器人把一个动作做准，需要先采集动作，再反复调试控制。成员在日常训练中记录执行偏差，也组队参加具身智能竞赛。",
+    },
     project: {
       slug: "embodied-robot-team",
       title: "人形机器人训练与校队建设",
@@ -110,6 +125,13 @@ export const researchDirections: ResearchDirection[] = [
     currentTasks: "架构方案调研、训练实验复现、科研文档撰写与阶段性汇报",
     suitableMembers: "编程基础扎实、有志于科研深造、能投入长期实验的同学",
     leaderPlaceholder: "大模型架构方向负责人占位",
+    feature: {
+      src: "/assets/news/2026-06-23.jpg",
+      caption: "6 月 23 日，启元实验室九源·海光赛事宣讲。",
+      newsSlug: "qiyuan-jiuyuan-haiguang-briefing-2026",
+      linkLabel: "阅读启元实验室宣讲报道",
+      intro: "从论文里的模型结构出发，复现训练实验，比较不同设置的结果，再把实验过程写成组内可以复用的记录。",
+    },
     project: {
       slug: "qiyuan-llm-architecture",
       title: "启元实验室大模型架构研究",
@@ -140,6 +162,13 @@ export const researchDirections: ResearchDirection[] = [
     currentTasks: "场景需求调研、智能体原型开发、联调测试与成果沉淀",
     suitableMembers: "关注 AI 行业应用、具备产品思维、愿意参与完整项目周期的同学",
     leaderPlaceholder: "行业智能体方向负责人占位",
+    feature: {
+      src: "/assets/news/2026-07-26.jpg",
+      caption: "7 月 26 日，实验室与社团联合参赛，完成作品「岐黄AI」。",
+      newsSlug: "gigabyte-nvidia-desktop-ai-competition-2026",
+      linkLabel: "阅读「岐黄AI」参赛报道",
+      intro: "从一个医疗、文旅或政务场景出发，梳理使用者的问题，搭建智能体原型，再用实际任务检验回答和工具调用。",
+    },
     project: {
       slug: "industry-agent-lzu",
       title: "行业智能体场景落地项目",

@@ -34,8 +34,8 @@ export default async function CohortRosterPage({ params }: PageProps) {
 
   return (
     <>
-      <CohortRosterHero cohort={cohort} memberCount={memberCount} />
-      <CohortPeopleDirectory cohort={cohort} people={people} />
+      <CohortRosterHero cohorts={cohorts} cohort={cohort} memberCount={memberCount} />
+      <CohortPeopleDirectory key={cohort.id} cohort={cohort} people={people} />
     </>
   );
 }

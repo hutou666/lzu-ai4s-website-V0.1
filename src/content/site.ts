@@ -1,12 +1,17 @@
 export const ENGLISH_NAME = "AI for Science · Lanzhou University";
 
+export const affiliatedCollege = {
+  label: "兰州大学人工智能学院",
+  href: "https://ai.lzu.edu.cn/",
+} as const;
+
 export const siteConfig = {
   name: "兰州大学AI探索者联盟",
   nameEn: ENGLISH_NAME,
   tagline: ENGLISH_NAME,
   subtitle: "连接学习、科研、竞赛与产业实践的人工智能学生科技共同体",
   description:
-    "依托兰州大学信息科学与工程学院及重点实验室资源，社团面向全校学生开展人工智能通识教育、四大科研方向训练、机器人实践与产教融合活动，探索 AI for Science 的更多可能。",
+    "社团挂靠兰州大学人工智能学院，依托重点实验室资源，面向全校学生开展人工智能通识教育、四大科研方向训练、机器人实践与产教融合活动，探索 AI for Science 的更多可能。",
   url: "https://ai-explorers.lzu.edu.cn",
   email: "hjiarui2025@lzu.edu",
   wechat: "LZU AI探索者联盟",
@@ -15,12 +20,9 @@ export const siteConfig = {
     alt: "AI探索者联盟微信公众号二维码",
     caption: "扫码关注公众号",
   },
-  address: "甘肃省兰州市榆中县夏官营镇兰州大学榆中校区致远楼601室",
+  address: "甘肃省兰州市榆中县夏官营镇兰州大学榆中校区致远楼201室",
   affiliations: [
-    {
-      label: "兰州大学信息科学与工程学院",
-      href: "https://xxxy.lzu.edu.cn/",
-    },
+    affiliatedCollege,
     {
       label: "甘肃省人工智能与算力技术重点实验室",
       href: "https://ailab.lzu.edu.cn/key-lab-ai.html",
@@ -43,7 +45,6 @@ export const siteConfig = {
     { label: "首页", href: "/" },
     { label: "关于我们", href: "/about" },
     { label: "组织架构", href: "/organization" },
-    { label: "品牌活动", href: "/activities" },
     { label: "科研方向", href: "/projects" },
     { label: "荣誉成果", href: "/achievements" },
     { label: "新闻动态", href: "/news" },
@@ -52,7 +53,6 @@ export const siteConfig = {
   footerNav: [
     { label: "关于我们", href: "/about" },
     { label: "组织架构", href: "/organization" },
-    { label: "品牌活动", href: "/activities" },
     { label: "科研方向", href: "/projects" },
     { label: "荣誉成果", href: "/achievements" },
     { label: "新闻动态", href: "/news" },

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./editorial.css";
+@import "./catalog.css";
+@import "./network-hero.css";
 
 @theme {
   --color-deep: oklch(0.11 0.025 265);

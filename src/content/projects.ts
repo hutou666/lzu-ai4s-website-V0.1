@@ -14,7 +14,7 @@ export const projectsPageBanner = {
   label: "Research",
   title: "科研方向",
   description:
-    "科研部下设四大方向小组，对接字节跳动、甘肃移动（宇树/优必选技术支持）、启元实验室与兰大重点实验室，在真实校企项目中完成从学习到交付的成长跃迁。",
+    "科研部的四个小组分别研究训练数据、人形机器人、模型架构和行业智能体。选择一个方向，了解成员平时做什么。",
 } as const;
 
 export const projects: Project[] = researchDirections.map((d) => ({

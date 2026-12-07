@@ -11,6 +11,7 @@ export default function JoinPage() {
   return (
     <>
       <PageBanner
+        motif="lattice"
         label={joinPage.banner.label}
         title={joinPage.banner.title}
         description={joinPage.banner.description}

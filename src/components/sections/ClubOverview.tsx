@@ -60,7 +60,7 @@ function OverviewIntro({ visibility }: { visibility: MotionValue<"hidden" | "vis
     { value: membership.total, suffix: "人", label: "社团成员", desc: "覆盖全校多个学院" },
     { value: membership.undergrad.count, suffix: "人", label: "本科成员", desc: `${membership.undergrad.percent}%` },
     { value: membership.graduate.count, suffix: "人", label: "硕士及以上", desc: `${membership.graduate.percent}%` },
-    { value: activityOverview.stats[0].value, suffix: "次", label: "本学年活动", desc: activityOverview.deadline },
+    { value: activityOverview.stats[0].value, suffix: "次", label: "2025–26 学年活动", desc: activityOverview.deadline },
     { value: 5000, suffix: "+", label: "累计参与", desc: "活动覆盖人次" },
   ];
 
@@ -87,9 +87,9 @@ function OverviewIntro({ visibility }: { visibility: MotionValue<"hidden" | "vis
 function ReducedGalleryCard({ src, caption, date }: { src: string; caption: string; date: string }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
-      <div className="relative aspect-[4/5] bg-surface-alt">
+      <div className="relative aspect-[4/3] bg-surface-alt">
         {src ? (
-          <Image src={src} alt={caption} fill className="object-cover" sizes="(max-width:768px) 100vw, 25vw" unoptimized />
+          <Image src={src} alt={caption} fill className="object-contain" sizes="(max-width:768px) 100vw, 25vw" unoptimized />
         ) : (
           <div className="flex h-full items-center justify-center text-xs text-ink-muted">照片待补充</div>
         )}
@@ -110,13 +110,13 @@ function ReducedOverview() {
     { value: membership.total, suffix: "人", label: "社团成员" },
     { value: membership.undergrad.count, suffix: "人", label: "本科成员" },
     { value: membership.graduate.count, suffix: "人", label: "硕士及以上" },
-    { value: activityOverview.stats[0].value, suffix: "次", label: "本学年活动" },
+    { value: activityOverview.stats[0].value, suffix: "次", label: "2025–26 学年活动" },
   ];
 
   return (
     <section id="overview" className="section-padding relative overflow-hidden bg-gradient-to-b from-surface to-surface-alt">
       <SectionDecor variant="light" />
-      <div className="container-wide space-y-10 sm:space-y-14">
+      <div className="container-wide relative space-y-10 sm:space-y-14">
         <div className="max-w-2xl">
           <SectionLabel>Overview</SectionLabel>
           <h2 className="mt-3 section-title text-ink">社团概况</h2>
@@ -132,6 +132,7 @@ function ReducedOverview() {
             ))}
           </div>
         </div>
+        <h3 id="history" tabIndex={-1} className="editorial-heading scroll-mt-24">发展历程</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((item, i) => (
             <ReducedGalleryCard key={`${item.date}-${i}`} src={item.src} caption={item.caption} date={item.date} />
@@ -142,10 +143,9 @@ function ReducedOverview() {
   );
 }
 
-export function ClubOverview() {
+function AnimatedOverview() {
   const containerRef = useRef<HTMLDivElement>(null);
   const travelRef = useRef({ startX: 0, endX: -2000, panelW: 2000 });
-  const scrollEffects = useScrollEffectsEnabled();
   const items = useMemo(() => getOverviewMilestones(), []);
   const count = items.length;
   const cardWidth = useCardWidth();
@@ -181,8 +181,6 @@ export function ClubOverview() {
     return sx + (ex - sx) * eased;
   });
 
-  if (!scrollEffects) return <ReducedOverview />;
-
   return (
     <section
       id="overview"
@@ -190,6 +188,7 @@ export function ClubOverview() {
       className="relative isolate bg-gradient-to-b from-surface to-surface-alt"
       style={{ height: `${scrollHeightVh}vh` }}
     >
+      <span id="history" aria-hidden="true" className="absolute inset-x-0 top-0 h-px" />
       <div className="sticky top-0 h-screen overflow-hidden">
         <SectionDecor variant="light" />
 
@@ -244,4 +243,17 @@ export function ClubOverview() {
       </div>
     </section>
   );
+}
+
+export function ClubOverview() {
+  const scrollEffects = useScrollEffectsEnabled();
+  useEffect(() => {
+    if (location.hash !== "#history") return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("history")?.scrollIntoView({block:"start",behavior:"instant"});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [scrollEffects]);
+
+  return scrollEffects ? <AnimatedOverview /> : <ReducedOverview />;
 }

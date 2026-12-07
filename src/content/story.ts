@@ -25,7 +25,7 @@ export const storySlides = [
     label: "Activities",
     title: "活动概况",
     description: activityOverview.summary,
-    cta: { label: "查看全部活动", href: "/activities" },
+    cta: { label: "阅读活动报道", href: "/news/?category=活动动态" },
     deadline: activityOverview.deadline,
     stats: [
       { value: `${activityOverview.stats[0].value}`, suffix: "次", label: "公开活动", highlight: true },

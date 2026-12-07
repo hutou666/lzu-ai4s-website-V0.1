@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { orgOverview, getOrgNodeById, type OrgNode } from "@/content/organization/orgData";
 import { researchDirections } from "@/content/researchDirections";
@@ -62,13 +63,14 @@ function edgePoints(fromId: string, toId: string) {
 }
 
 function NodeDetail({ node }: { node: OrgNode }) {
+  const direction = researchDirections.find((d) => d.id === node.id);
   return (
     <div className="rounded-2xl border border-border bg-white p-6 shadow-sm md:p-7 lg:sticky lg:top-24">
       <p className="text-xs font-semibold tracking-[0.15em] text-brand-600 uppercase">
         {node.subtitle}
       </p>
       <h3 className="mt-2 text-xl font-semibold text-ink">{node.title}</h3>
-      <p className="mt-4 text-sm leading-relaxed text-ink-muted">{node.description}</p>
+      <p className="editorial-prose mt-4 text-ink-muted">{node.description}</p>
       {node.responsibilities && (
         <ul className="mt-4 space-y-2">
           {node.responsibilities.map((r) => (
@@ -79,6 +81,7 @@ function NodeDetail({ node }: { node: OrgNode }) {
           ))}
         </ul>
       )}
+      {direction && <Link href={`/projects/#${direction.project.slug}`} className="editorial-link mt-5">查看方向项目 <span aria-hidden>→</span></Link>}
       {node.leaderPlaceholder && (
         <p className="mt-5 text-xs text-ink-muted">
           负责人：<span className="text-ink">{node.leaderPlaceholder}</span>
@@ -115,6 +118,7 @@ function MobileNodeList({
               <button
                 key={node.id}
                 type="button"
+                aria-pressed={selectedId === node.id}
                 onClick={() => onSelect(node.id)}
                 className={`rounded-xl border px-4 py-3 text-left text-sm transition-all ${
                   selectedId === node.id
@@ -161,7 +165,7 @@ export function OrgChart() {
               <svg
                 viewBox="0 0 960 420"
                 className="h-auto w-full"
-                role="img"
+                role="group"
                 aria-label="社团双轨组织图"
               >
                 <defs>
@@ -212,6 +216,8 @@ export function OrgChart() {
                     <g
                       key={node.id}
                       className="cursor-pointer"
+                      role="button" tabIndex={0} aria-label={node.label} aria-pressed={selectedId === node.id}
+                      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedId(node.id); } }}
                       onClick={() => setSelectedId(node.id)}
                       onMouseEnter={() => setHoverId(node.id)}
                       onMouseLeave={() => setHoverId(null)}

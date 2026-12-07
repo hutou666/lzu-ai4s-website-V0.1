@@ -118,7 +118,8 @@ export const newsMediaByDate: Record<string, NewsMediaEntry> = {
     "date": "2026-08-28",
     "cover": "/assets/news/2026-08-28.jpg",
     "images": [
-      "/assets/news/2026-08-28.jpg"
+      "/assets/news/2026-08-28.jpg",
+      "/assets/news/2026-08-28-01.jpg"
     ]
   }
 };

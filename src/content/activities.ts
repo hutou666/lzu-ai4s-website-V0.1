@@ -35,11 +35,6 @@ export const activities: Activity[] = [
         "高性能计算显卡与服务器硬件科普",
         "社团科研项目与竞赛成果展板",
       ],
-      gallery: [
-        { src: "/assets/placeholders/activity-1.jpg", alt: "展区现场（待替换真实照片）", placeholder: true },
-        { src: "/assets/placeholders/activity-2.jpg", alt: "机器人演示（待替换真实照片）", placeholder: true },
-      ],
-      newsLinks: [{ label: "活动报道（待接入）", href: "#" }],
     },
   },
   {
@@ -64,7 +59,6 @@ export const activities: Activity[] = [
         { name: "校内学者", title: "大模型架构与具身智能前沿" },
         { name: "企业专家", title: "产业应用与工程实践" },
       ],
-      resources: [{ label: "讲座资料（待上传）", href: "#" }],
     },
   },
   {
@@ -79,6 +73,11 @@ export const activities: Activity[] = [
     content: {
       intro:
         "对接会聚焦大模型训练工程化能力培养，为社团成员提供真实产业场景下的项目实践机会。",
+      gallery: [{ src: "/assets/news/2026-03-18.jpg", alt: "3 月 18 日，抖音校企项目首场对接会" }],
+      newsLinks: [
+        { label: "首场项目对接会", href: "/news/douyin-cooperation-briefing-1/" },
+        { label: "第二场项目对接会", href: "/news/douyin-cooperation-briefing-2/" },
+      ],
       highlights: [
         "豆包大模型训练项目需求解读",
         "校企联合培养方案交流",
@@ -90,7 +89,7 @@ export const activities: Activity[] = [
   {
     slug: "ai-weekly-training",
     title: "AI 技术启航 社团周训",
-    date: "2025年11月至今 · 每周一次 · 共 13 期",
+    date: "2025 年 11 月起",
     keywords: ["周训", "Python", "机器学习", "智能体"],
     summary:
       "涵盖 Python 基础、机器学习入门、大模型微调、智能体设计、AI 拓展应用等，形式包括理论讲解、实操练习与作业点评。",
@@ -105,7 +104,13 @@ export const activities: Activity[] = [
         "大模型微调与 Prompt 工程",
         "智能体架构设计与实战",
       ],
-      resources: [{ label: "周训课件（待上传）", href: "#" }],
+      gallery: [{ src: "/assets/events/2026-autumn/vibe-coding.jpg", alt: "11 月 14 日晚，秋季第一周 Vibe Coding 周训现场" }],
+      newsLinks: [
+        { label: "11 月 7 日 · 秋季开班说明会", href: "/news/autumn-training-opening-2026/" },
+        { label: "11 月 14 日 · Vibe Coding", href: "/news/autumn-training-vibe-coding-2026/" },
+        { label: "11 月 21 日 · AI 大模型入门", href: "/news/autumn-training-language-models-2026/" },
+        { label: "12 月 5 日 · Web 前后端数据流转", href: "/news/autumn-training-web-data-flow-2026/" },
+      ],
     },
   },
 ];

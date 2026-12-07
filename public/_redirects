@@ -1,0 +1,6 @@
+/activities /news/ 301
+/activities/industry-education-douyin /news/douyin-cooperation-briefing-1/ 301
+/activities/industry-education-douyin/ /news/douyin-cooperation-briefing-1/ 301
+/activities/ai-weekly-training /news/?category=%E6%8A%80%E6%9C%AF%E5%91%A8%E8%AE%AD 301
+/activities/ai-weekly-training/ /news/?category=%E6%8A%80%E6%9C%AF%E5%91%A8%E8%AE%AD 301
+/activities/* /news/ 301

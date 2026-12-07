@@ -18,7 +18,7 @@ export const peopleSection = defaults.section;
 
 export const cohorts = defaults.cohorts as Cohort[];
 
-export const CURRENT_COHORT_ID = "gen-1";
+export const CURRENT_COHORT_ID = getCurrentCohort().id;
 
 export const allPeople = defaults.people as Person[];
 

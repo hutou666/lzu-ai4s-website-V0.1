@@ -2,68 +2,78 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
-  ENABLE_HERO_INTRO,
-  HERO_INTRO_STORAGE_KEY,
-  REPLAY_INTRO_IN_DEV,
-  type HeroIntroPhase,
+  ENTRY_DURATION,
+  INTRO_SESSION_KEY,
+  INTRO_REPLAY_EVENT,
+  type EntryPhase,
 } from "@/components/hero/heroIntroConfig";
+import { useSystemReducedMotion } from "./useReducedMotion";
 
 export function useHeroIntroPlayed() {
-  const [phase, setPhase] = useState<HeroIntroPhase>("idle");
-  const [isReady, setIsReady] = useState(false);
-  const [usedIntroLayout, setUsedIntroLayout] = useState(false);
+  const [phase, setPhase] = useState<EntryPhase>("home");
+  const [started, setStarted] = useState(0);
+  const reduced = useSystemReducedMotion();
 
-  useEffect(() => {
-    if (!ENABLE_HERO_INTRO) {
-      setPhase("done");
-      setIsReady(true);
+  const finish = useCallback(() => {
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, "played");
+    } catch {}
+    setPhase("home");
+  }, []);
+
+  const play = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
       return;
     }
+    setStarted(performance.now());
+    setPhase("running");
+  }, [finish]);
 
-    try {
-      const played = localStorage.getItem(HERO_INTRO_STORAGE_KEY);
-      const replayInDev =
-        process.env.NODE_ENV === "development" && REPLAY_INTRO_IN_DEV;
+  const replay = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setPhase("ready");
+    else play();
+  }, [play]);
 
-      if (played === "true" && !replayInDev) {
-        setPhase("done");
-      } else {
-        setPhase("intro");
+  useEffect(() => {
+    function openFromLocation() {
+      if (location.hash === "#intro") {
+        setPhase("ready");
+        return;
       }
-    } catch {
-      setPhase("done");
+      if (location.hash || window.scrollY > 32) {
+        setPhase("home");
+        return;
+      }
+      let played = false;
+      try {
+        played = sessionStorage.getItem(INTRO_SESSION_KEY) === "played";
+      } catch {}
+      setPhase(played ? "home" : "ready");
     }
+    openFromLocation();
+    window.addEventListener("hashchange", openFromLocation);
+    window.addEventListener(INTRO_REPLAY_EVENT, replay);
+    return () => {
+      window.removeEventListener("hashchange", openFromLocation);
+      window.removeEventListener(INTRO_REPLAY_EVENT, replay);
+    };
+  }, [replay]);
 
-    setIsReady(true);
-  }, []);
-
-  const markIntroPlayed = useCallback(() => {
-    try {
-      localStorage.setItem(HERO_INTRO_STORAGE_KEY, "true");
-    } catch {
-      // ignore storage failures
+  useEffect(() => {
+    if (phase !== "running") return;
+    if (reduced) {
+      finish();
+      return;
     }
-    setPhase("done");
-  }, []);
+    const timer = window.setTimeout(
+      finish,
+      Math.max(0, started + ENTRY_DURATION - performance.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [phase, reduced, started, finish]);
 
-  const startHeroReveal = useCallback(() => {
-    setUsedIntroLayout(true);
-    setPhase((current) => (current === "intro" ? "revealing" : current));
-  }, []);
-
-  const skipIntro = useCallback(() => {
-    markIntroPlayed();
-  }, [markIntroPlayed]);
-
-  return {
-    phase,
-    isReady,
-    showIntroOverlay: phase === "intro",
-    showHeroContent: isReady && phase !== "intro",
-    useIntroSequence: phase === "revealing",
-    usedIntroLayout,
-    markIntroPlayed,
-    startHeroReveal,
-    skipIntro,
-  };
+  return { phase, started, play, replay, finish };
 }

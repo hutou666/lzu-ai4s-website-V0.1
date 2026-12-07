@@ -2,7 +2,6 @@
 
 import { useId, type ReactNode } from "react";
 import { SectionDecor } from "@/components/ui/SectionDecor";
-import { DarkGeoDecor } from "@/components/ui/DarkGeoDecor";
 
 export type OrgBandTone = "dark" | "light";
 
@@ -30,8 +29,8 @@ const decorMap = {
   "light-alt": <SectionDecor variant="light-alt" />,
   dark: <SectionDecor variant="dark" />,
   "dark-deep": <SectionDecor variant="dark-deep" />,
-  hero: <DarkGeoDecor variant="hero" />,
-  minimal: <DarkGeoDecor variant="minimal" />,
+  hero: <SectionDecor variant="dark" />,
+  minimal: <SectionDecor variant="dark-deep" />,
 } as const;
 
 export function OrgBand({
@@ -52,7 +51,7 @@ export function OrgBand({
   return (
     <section
       id={id}
-      className={`relative overflow-hidden section-padding scroll-mt-20 ${
+      className={`field-surface relative overflow-hidden section-padding scroll-mt-20 ${
         tone === "dark"
           ? "bg-deep"
           : "bg-gradient-to-b from-white to-surface-alt"

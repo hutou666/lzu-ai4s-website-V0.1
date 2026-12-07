@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "AI探索者联盟",
     "人工智能",
     "AI for Science",
-    "信息科学与工程学院",
+    "兰州大学人工智能学院",
   ],
 };
 

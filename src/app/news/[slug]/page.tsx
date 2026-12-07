@@ -4,9 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { news, getNewsBySlug } from "@/content/news";
 import { withNewsMedia } from "@/content/newsMedia";
-import { Badge } from "@/components/ui/SectionHeader";
+import { ReadingArticle } from "@/components/ui/ReadingArticle";
 import { PageBanner } from "@/components/ui/PageBanner";
-import { NewsCoverImage } from "@/components/news/NewsCoverImage";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -31,58 +30,61 @@ export default async function NewsDetailPage({ params }: Props) {
   if (!item) notFound();
 
   const media = withNewsMedia(item);
-  const paragraphs = (item.content ?? item.summary).split(/\n\n+/).filter(Boolean);
+  const paragraphs = (item.content ?? item.summary)
+    .split(/\n\n+/)
+    .filter(Boolean);
   const inlineImages = media.images.slice(1);
 
   return (
     <>
-      <PageBanner label="News" title={item.title} description={item.date} />
-
-      <div className="section-padding bg-surface">
-        <article className="container-wide mx-auto max-w-3xl">
-          <Link href="/news" className="text-sm text-brand-600 hover:text-brand-700">
-            ← 返回新闻列表
-          </Link>
-          <div className="mt-4 flex items-center gap-2">
-            <Badge variant="accent">{item.category}</Badge>
-            <time className="text-sm text-ink-muted">{item.date}</time>
-          </div>
-
-          <NewsCoverImage
-            src={media.resolvedCover}
-            alt={item.title}
-            aspect="aspect-[21/9]"
-            className="mb-8 mt-8 rounded-2xl border border-border"
-            placeholder={media.coverPlaceholder}
-            priority
-          />
-
-          <div className="space-y-5 text-base leading-relaxed text-ink-muted">
-            {paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
-
-          {inlineImages.length > 0 && (
-            <div className="mt-10 grid gap-5">
-              {inlineImages.map((src) => (
-                <figure key={src} className="overflow-hidden rounded-2xl border border-border">
-                  <div className="relative aspect-[16/10]">
-                    <Image
-                      src={src}
-                      alt={`${item.title} 配图`}
-                      fill
-                      unoptimized
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 768px"
-                    />
-                  </div>
-                </figure>
-              ))}
-            </div>
-          )}
-        </article>
-      </div>
+      <PageBanner
+        motif="wave"
+        label="News"
+        title={item.title}
+        description={`${item.category} · ${item.date} ${item.dateNote ?? ""}`.trim()}
+      />
+      <ReadingArticle>
+        <Link className="return-link" href="/news/">
+          ← 返回新闻列表
+        </Link>
+        <div className="editorial-prose">
+          <p>{paragraphs[0]}</p>
+        </div>
+        {!media.coverPlaceholder && media.resolvedCover && (
+          <figure>
+            <Image
+              src={media.resolvedCover}
+              alt={item.title}
+              width={1000}
+              height={750}
+              unoptimized
+              className="reading-photo"
+            />
+          </figure>
+        )}
+        <div className="editorial-prose">
+          {paragraphs.slice(1).map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+        {inlineImages.map((src, index) => (
+          <figure key={src}>
+            <Image
+              src={src}
+              alt={`${item.title}，现场照片 ${index + 2}`}
+              width={1000}
+              height={750}
+              unoptimized
+              className="reading-photo"
+            />
+          </figure>
+        ))}
+        {item.source && (
+          <a className="editorial-link source-link" href={item.source.href}>
+            {item.source.label} <span aria-hidden>↗</span>
+          </a>
+        )}
+      </ReadingArticle>
     </>
   );
 }
