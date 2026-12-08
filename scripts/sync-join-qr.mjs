@@ -3,6 +3,7 @@
  * 素材：素材/加入我们 照片/
  *   社团总QQ群.png / qq-group-qr.png  → public/assets/join/group-qr.{ext}
  *   2026级新生群.jpg / freshmen-2026-qr.jpg → public/assets/join/freshmen-2026-qr.{ext}
+ *   2026级新生2群.png → public/assets/join/freshmen-2026-group-2-qr.png
  */
 import fs from "fs";
 import path from "path";
@@ -23,6 +24,11 @@ const QR_SETS = [
     outBasename: "freshmen-2026-qr",
     candidates: ["2026级新生群", "freshmen-2026-qr"],
     label: "2026级新生群",
+  },
+  {
+    outBasename: "freshmen-2026-group-2-qr",
+    candidates: ["2026级新生2群", "freshmen-2026-group-2-qr"],
+    label: "2026级新生2群",
   },
 ];
 

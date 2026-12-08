@@ -228,10 +228,11 @@ export function TimelineGalleryCard({
   cardWidth?: number;
 }) {
   const { start, peak, end } = cardRevealRange(index, count);
+  const initialOpacity = index === 0 ? 0.75 : 0.45;
 
   const opacity = useTransform(progress, (p) => {
-    if (p < start) return 0.45;
-    if (p < peak) return 0.45 + ((p - start) / (peak - start)) * 0.55;
+    if (p < start) return initialOpacity;
+    if (p < peak) return initialOpacity + ((p - start) / (peak - start)) * (1 - initialOpacity);
     if (p < end) return 1;
     return 0.92;
   });

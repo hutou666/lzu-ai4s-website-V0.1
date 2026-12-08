@@ -22,9 +22,9 @@ export function HonorsCatalog() {
   const [selected, setSelected] = useState(achievements[0].id);
   const item = achievements.find((a) => a.id === selected)!;
   const entries = achievements.filter((a) => a.type === item.type);
-  const photo = achievementsGallery.find(
+  const photoSrc = item.imageSrc ?? achievementsGallery.find(
     (image) => image.caption === item.imageCaption,
-  );
+  )?.src;
   const title = groups.find((g) => g.value === item.type)!.label;
   useEffect(() => {
     const sync = () => setSelected(readSelection(location.hash.slice(1)));
@@ -102,8 +102,8 @@ export function HonorsCatalog() {
               aria-label={item.title}
             >
               <div className="record-art">
-                {photo && (
-                  <EvidencePhoto src={photo.src} caption={item.evidenceLabel} />
+                {photoSrc && (
+                  <EvidencePhoto src={photoSrc} caption={item.evidenceLabel} />
                 )}
               </div>
               <p className="reading-meta">
@@ -111,9 +111,9 @@ export function HonorsCatalog() {
               </p>
               <h2>{item.title}</h2>
               <p className="editorial-prose">{item.summary}</p>
-              {item.evidenceUrl && item.evidenceUrl !== photo?.src && (
+              {item.evidenceUrl && item.evidenceUrl !== photoSrc && (
                 <a className="editorial-link" href={item.evidenceUrl}>
-                  {item.evidenceLabel} <span aria-hidden>↗</span>
+                  {item.type === "media" ? "阅读微信原文" : item.evidenceLabel} <span aria-hidden>↗</span>
                 </a>
               )}
             </article>

@@ -23,7 +23,7 @@ export const departmentsData: Department[] = [
     description:
       "负责会员招新、骨干选拔、活动策划、活动管理、考勤检查和成员服务，是社团日常运行与活动落地的核心执行部门。",
     keywords: ["招新", "活动策划", "成员管理", "考勤服务"],
-    leaderPlaceholder: "杨嘉芃",
+    leaderPlaceholder: "杨嘉芃、曹益凡",
     currentFocusPlaceholder: "小组分工、活动组织与成员服务",
   },
   {
@@ -34,7 +34,7 @@ export const departmentsData: Department[] = [
     description:
       "负责品牌建设、活动宣传、公众号运营、海报设计、新闻稿撰写、成果展示和对外传播，承担社团形象建设与内容生产任务。",
     keywords: ["公众号", "海报设计", "新闻报道", "品牌传播"],
-    leaderPlaceholder: "张灵艳",
+    leaderPlaceholder: "张灵艳、王玉辉",
     currentFocusPlaceholder: "海报制作、现场拍摄与推文轮值",
   },
   {

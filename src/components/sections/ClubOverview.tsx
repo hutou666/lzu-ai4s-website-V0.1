@@ -53,7 +53,7 @@ function usePanelTravel(count: number, cardWidth: number) {
   return { startX, endX, panelW, half, vw };
 }
 
-function OverviewIntro({ visibility }: { visibility: MotionValue<"hidden" | "visible"> }) {
+function OverviewIntro({ x, visibility }: { x: MotionValue<number>; visibility: MotionValue<"hidden" | "visible"> }) {
   const { membership, activityOverview, intro } = overviewData;
 
   const stats = [
@@ -65,7 +65,7 @@ function OverviewIntro({ visibility }: { visibility: MotionValue<"hidden" | "vis
   ];
 
   return (
-    <motion.div className="w-full max-w-lg" style={{ visibility }}>
+    <motion.div className="w-full max-w-lg" style={{ x, visibility }}>
       <SectionLabel>Overview</SectionLabel>
       <h2 className="mt-3 section-title text-ink">社团概况</h2>
       <p className="mt-4 text-sm leading-relaxed text-ink-muted md:text-base">{intro}</p>
@@ -117,7 +117,7 @@ function ReducedOverview() {
     <section id="overview" className="section-padding relative overflow-hidden bg-gradient-to-b from-surface to-surface-alt">
       <SectionDecor variant="light" />
       <div className="container-wide relative space-y-10 sm:space-y-14">
-        <div className="max-w-2xl">
+        <div className="mx-auto max-w-2xl">
           <SectionLabel>Overview</SectionLabel>
           <h2 className="mt-3 section-title text-ink">社团概况</h2>
           <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">{intro}</p>
@@ -149,7 +149,7 @@ function AnimatedOverview() {
   const items = useMemo(() => getOverviewMilestones(), []);
   const count = items.length;
   const cardWidth = useCardWidth();
-  const { startX, endX, panelW } = usePanelTravel(count, cardWidth);
+  const { startX, endX, panelW, half } = usePanelTravel(count, cardWidth);
   const stripW = stripWidth(count, cardWidth);
 
   useEffect(() => {
@@ -170,16 +170,18 @@ function AnimatedOverview() {
     offset: ["start start", "end end"],
   });
 
-  const introVisibility = useTransform(scrollYProgress, (p) => (p >= 0.98 ? "hidden" : "visible"));
-
+  const entranceOffset = half * 0.52;
   const panelX = useTransform(scrollYProgress, (p) => {
     const { startX: sx, endX: ex } = travelRef.current;
-    if (p <= 0) return sx;
+    if (p <= 0) return sx + entranceOffset;
     if (p >= 0.98) return ex;
     const t = p / 0.98;
     const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-    return sx + (ex - sx) * eased;
+    const remainingOffset = entranceOffset * (1 - Math.min(p / 0.1, 1));
+    return sx + (ex - sx) * eased + remainingOffset;
   });
+  const introX = useTransform(panelX, (x) => Math.max(x - entranceOffset, -half - 320));
+  const introVisibility = useTransform(introX, (x) => (x <= -half - 320 ? "hidden" : "visible"));
 
   return (
     <section
@@ -192,9 +194,9 @@ function AnimatedOverview() {
       <div className="sticky top-0 h-screen overflow-hidden">
         <SectionDecor variant="light" />
 
-        <div className="absolute inset-0 z-10 flex items-center">
-          <div className="w-1/2 px-6 md:px-10 lg:px-14">
-            <OverviewIntro visibility={introVisibility} />
+        <div className="absolute inset-0 z-10 flex items-center justify-center">
+          <div className="w-full max-w-[40rem] px-6 md:px-10 lg:px-14">
+            <OverviewIntro x={introX} visibility={introVisibility} />
           </div>
         </div>
 

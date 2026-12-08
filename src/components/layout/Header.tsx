@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
+import { ClubEmblem } from "@/components/ui/ClubEmblem";
 import { useEffect, useState } from "react";
 import { INTRO_REPLAY_EVENT } from "@/components/hero/heroIntroConfig";
 import { siteConfig } from "@/content/site";
@@ -34,14 +34,7 @@ export function Header() {
             event.preventDefault();
             window.dispatchEvent(new Event(INTRO_REPLAY_EVENT));
           }}>
-          <Image
-            src="/assets/club-logo.jpg"
-            alt="兰州大学AI探索者联盟"
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-full object-cover ring-2 ring-white/10"
-            priority
-          />
+          <ClubEmblem />
           <div className="site-brand-copy hidden sm:block">
             <p data-brand-wordmark className="w-fit text-sm font-semibold text-white">兰州大学 AI 探索者联盟</p>
             <p className="max-w-[12rem] text-[10px] leading-snug tracking-[0.04em] text-white/45">

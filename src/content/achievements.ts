@@ -8,7 +8,8 @@ export interface Achievement {
   type: AchievementType;
   awardCount?: number;
   issuer: string;
-  imageCaption: string;
+  imageCaption?: string;
+  imageSrc?: string;
   summary: string;
   highlights: string[];
   evidenceLabel: string;
@@ -174,6 +175,44 @@ export const achievements: Achievement[] = [
     evidenceLabel: "秒哒杯作品展示与获奖资料",
   },
   {
+    id: "media-ai-school-a-rating-2026",
+    title: "学院首个！A级社团，获评上榜！",
+    date: "2026年12月7日",
+    level: "社团建设报道",
+    type: "media",
+    issuer: "兰州大学人工智能学院",
+    imageCaption: "10-兰州大学A级社团",
+    summary: "人工智能学院报道，11月27日校团委公布学生社团分级考核结果，AI探索者联盟成为学院首个获评A级的学生社团。报道回顾了社团从初评C级到获评A级的历程，也介绍了学生骨干如何依托实验室开展周训和竞赛训练。",
+    highlights: ["社团分级考核", "技术周训"],
+    evidenceLabel: "兰州大学2026年学生社团分级考核名单",
+    evidenceUrl: "https://mp.weixin.qq.com/s/i-BR2gODx_YmQ9Myb5zUTQ",
+  },
+  {
+    id: "media-autumn-vibe-coding-2026",
+    title: "兰州大学青年夜校示范项目 暨AI探索者联盟第一周周训举行",
+    date: "2026年11月26日",
+    level: "周训报道",
+    type: "media",
+    issuer: "信息星空",
+    imageSrc: "/assets/events/2026-autumn/vibe-coding.jpg",
+    summary: "11月14日晚，秋季第一周周训在榆中校区秦岭堂B109举行。胡家瑞以制作个人主页为例，带同学们在WorkBuddy中整理文字和图片、描述页面需求，再根据预览调整布局。课上还演示了用定时任务整理AI资讯的方法。",
+    highlights: ["秋季第一周", "WorkBuddy"],
+    evidenceLabel: "秋季第一周 Vibe Coding 周训现场",
+    evidenceUrl: "https://mp.weixin.qq.com/s/IJcLybnDtjCQiKZ5WfyIcw",
+  },
+  {
+    id: "media-spring-vibe-coding-2026",
+    title: "兰州大学青年夜校示范项目暨第六周周训举行",
+    date: "2026年6月23日",
+    level: "周训报道",
+    type: "media",
+    issuer: "信息星空",
+    summary: "6月17日，胡家瑞在秦岭堂主讲春季第六周周训，主题为Vibe Coding与Skill。他从AI生成的代码偏离需求的案例讲起，带同学们练习拆分任务、补充上下文，并在每一步检查代码是否按预期运行。",
+    highlights: ["春季第六周", "AI辅助编程"],
+    evidenceLabel: "阅读微信原文",
+    evidenceUrl: "https://mp.weixin.qq.com/s/aLJQWMwgXZOAY2Lh64Mqzg",
+  },
+  {
     id: "official-media-spicy-hotpot-report-2026",
     title: "兰州大学官方媒体深度报道社团科研实践",
     date: "2026年3月3日",
@@ -185,6 +224,30 @@ export const achievements: Achievement[] = [
       "兰州大学官方微信公众号发布《麻辣烫爆火背后，兰大团队在行动！》专题报道，介绍杨裔教授带领实验室与社团核心成员，运用大数据与人工智能技术开展天水麻辣烫文旅消费数据分析的实践。",
     highlights: ["大数据与人工智能技术", "文旅消费数据分析", "实验室与社团核心成员参与"],
     evidenceLabel: "兰州大学官方微信公众号专题报道",
+  },
+  {
+    id: "media-mao-rui-lecture-2025",
+    title: "聚焦AI前沿，赋能青年成长——信息科学与工程学院举办“笃信力行·赋能致远”学生骨干综合能力提升计划第五讲",
+    date: "2025年12月8日",
+    level: "讲座报道",
+    type: "media",
+    issuer: "信息星空",
+    summary: "12月4日，深圳大学毛睿教授在榆中校区天山堂B404为200余名师生讲解人工智能与大模型的技术演进，并与同学讨论算法透明度、数据隐私和能源消耗。AI探索者联盟与甘肃省人工智能与算力技术重点实验室、学院团委和学生会共同组织了这场讲座。",
+    highlights: ["毛睿教授", "人工智能与大模型"],
+    evidenceLabel: "阅读微信原文",
+    evidenceUrl: "https://mp.weixin.qq.com/s/6pwb2uNrbFfYkM9KlkFmuw",
+  },
+  {
+    id: "media-school-ai-youth-day-2025",
+    title: "信息科学与工程学院成功举办“AI赋能，智创未来”示范性主题团日活动——聚焦人工智能前沿 激发青年科创担当",
+    date: "2025年3月22日",
+    level: "学院活动报道",
+    type: "media",
+    issuer: "信息星空",
+    summary: "3月20日，信息科学与工程学院在榆中校区致远楼报告厅举办主题团日。博士生邢骞一现场演示DeepSeek辅助编程和制作演示文稿，本科生宁睿轩以智能体与人类协作为例，讨论AI时代的技术竞争力。",
+    highlights: ["学院主题团日", "DeepSeek应用"],
+    evidenceLabel: "阅读微信原文",
+    evidenceUrl: "https://mp.weixin.qq.com/s/eKzQhN05R3gbSkS6bv4Tgg",
   },
 ];
 

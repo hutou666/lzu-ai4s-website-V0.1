@@ -12,7 +12,7 @@
 | `科研方向 照片/` | 科研方向 | 预留 |
 | `荣誉成果 照片/` | 荣誉成果 | 预留 |
 | `新闻动态 照片/` | 新闻动态 | 按发布日期命名，见下方说明 |
-| `加入我们 照片/` | 加入我们 | `社团总QQ群.png` = 社团总 QQ 群；`2026级新生群.jpg` = 2026 级新生群；`wechat-official-qr.png` = 微信公众号；运行 `npm run sync:join-qr` / `npm run sync:wechat-qr` |
+| `加入我们 照片/` | 加入我们 | `2026级新生2群.png` 为当前入群码，`2026级新生群.jpg` 和 `社团总QQ群.png` 为已满群的原图，`wechat-official-qr.png` 为微信公众号。运行 `npm run sync:join-qr` / `npm run sync:wechat-qr` |
 | `lzu-ai4s-logos/logos/` | 首页合作伙伴 Logo 墙 | 按英文文件名放置，如 `qiyuan-lab.svg`、`metax.png`；运行 `npm run sync:logos` |
 
 ## 关于我们 · 6 个槽位顺序

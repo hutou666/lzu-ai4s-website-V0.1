@@ -177,12 +177,9 @@
     transparent 68%
   );
 }
-.entry-emblem img {
+.entry-emblem .club-emblem {
   z-index: 1;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
   box-shadow:
     0 0 0 1px #eef9ff98,
     0 0 30px #a1d8f32b;

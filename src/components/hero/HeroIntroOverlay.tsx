@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClubEmblem } from "@/components/ui/ClubEmblem";
 import type { EntryPhase } from "./heroIntroConfig";
 
 export function HeroIntroOverlay({
@@ -23,13 +23,7 @@ export function HeroIntroOverlay({
         <span className="entry-emblem">
           <i className="entry-dial" aria-hidden />
           <i className="entry-ripple" aria-hidden />
-          <Image
-            src="/assets/club-logo.jpg"
-            width={128}
-            height={128}
-            alt=""
-            priority
-          />
+          <ClubEmblem />
         </span>
         <span className="entry-name">兰州大学 AI 探索者联盟</span>
         <span className="entry-english" lang="en">

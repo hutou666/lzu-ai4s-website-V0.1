@@ -3,6 +3,28 @@
 @import "./catalog.css";
 @import "./network-hero.css";
 
+.club-emblem {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fcfcfa;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}
+
+.club-emblem img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  /* The ring is centered at (651, 635) on the 1280 × 1184 source. */
+  transform: translate(-50.86%, -53.63%);
+}
+
 @theme {
   --color-deep: oklch(0.11 0.025 265);
   --color-deep-elevated: oklch(0.15 0.03 265);
