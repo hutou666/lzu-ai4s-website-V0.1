@@ -12,6 +12,7 @@ export interface NewsItem {
   category: NewsCategory;
   summary: string;
   cover: string;
+  coverCredit?: string;
   coverPlaceholder?: boolean;
   coverFit?: "contain";
   illustration?: "web" | "model" | "git";
@@ -30,6 +31,24 @@ export const newsCategories: NewsCategory[] = [
 ];
 
 export const news: NewsItem[] = [
+  {
+    slug: "yuzhong-no1-ai-outreach-2026",
+    title: "AI 探索者联盟走进榆中一中开展人工智能科普讲座",
+    date: "2026-12-14",
+    dateNote: "报道发布",
+    category: "活动动态",
+    summary: "兰州大学人工智能学院博士研究生刘璐走进榆中一中，讲解人工智能发展、信息核验与机器人技术，并与学生互动。",
+    cover: "https://tuanwei.lzu.edu.cn/tuanwei/upload/images/20261214/dee8996dbe954ad581572cbe10190e9a.png",
+    coverCredit: "讲座结束后合影，图源：兰州大学团委",
+    content: `兰州大学人工智能学院 AI 探索者联盟走进榆中县第一中学，开展「AI，离我们究竟有多远？——从会计算到会创造」科普讲座。活动是榆中一中第八届校园科技节的一部分，由副校长徐自福主持，兰州大学人工智能学院博士研究生刘璐主讲，高一年级师生参加。兰州大学团委于 2026 年 12 月 14 日报道了此次活动。
+
+刘璐从日常 AI 应用出发，介绍人工智能的发展、机器学习和神经网络，并结合生成式 AI、大模型与具身智能的实例，讲解机器人如何通过反馈控制完成动作。同学们通过语音指令与机器人互动，观察它挥手、点头和转身。
+
+在真假新闻辨析环节，同学们分析真实报道与 AI 生成内容的区别。刘璐结合 AI 幻觉现象，讲解如何从信息发布者、证据和不同观点入手核验内容，并介绍保护个人信息、保持独立思考以及清晰表达任务、背景、对象和输出要求的方法。
+
+兰州大学第二十九届研究生支教团赴榆中一中志愿服务分队长薛湛晨、杨洋参与了高校科研团队与中学之间的沟通对接。`,
+    source: { label: "阅读兰州大学团委原文", href: "https://tuanwei.lzu.edu.cn/xueyuanfengcai/2026/1214/341796.html" },
+  },
   {
     slug: "dept-cadre-interview-2026",
     title: "兰州大学AI探索者联盟开展部门干事面试与增选工作",

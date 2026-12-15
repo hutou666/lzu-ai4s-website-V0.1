@@ -106,6 +106,7 @@ export function HonorsCatalog() {
                   <EvidencePhoto src={photoSrc} caption={item.evidenceLabel} />
                 )}
               </div>
+              {item.imageCredit && <p className="mt-2 text-xs text-ink-muted">{item.imageCredit}</p>}
               <p className="reading-meta">
                 {item.date} · {item.issuer} · {item.level}
               </p>
@@ -113,7 +114,7 @@ export function HonorsCatalog() {
               <p className="editorial-prose">{item.summary}</p>
               {item.evidenceUrl && item.evidenceUrl !== photoSrc && (
                 <a className="editorial-link" href={item.evidenceUrl}>
-                  {item.type === "media" ? "阅读微信原文" : item.evidenceLabel} <span aria-hidden>↗</span>
+                  {item.type === "media" ? (item.evidenceUrl.startsWith("https://mp.weixin.qq.com/") ? "阅读微信原文" : "阅读报道原文") : item.evidenceLabel} <span aria-hidden>↗</span>
                 </a>
               )}
             </article>

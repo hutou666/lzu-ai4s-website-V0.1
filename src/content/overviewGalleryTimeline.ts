@@ -22,6 +22,7 @@ export const overviewGalleryTimeline: GalleryTimelineEntry[] = [
   { date: "2026.10", caption: "中国科协青少年科技中心、甘肃省科协调研，社团现场演示人形机器人", src: "/assets/events/2026-autumn/science-visit.jpg" },
   { date: "2026.11", caption: "参加兰州大学社团嘉年华，设摊纳新", src: "/assets/events/2026-autumn/carnival.jpg" },
   { date: "2026.11", caption: "获评兰州大学 A 级学生社团", src: "/assets/page-photos/achievements/10-兰州大学A级社团.png" },
+  { date: "2026.12", caption: "校团委报道社团走进榆中一中开展 AI 科普（图源：兰州大学团委）", src: "https://tuanwei.lzu.edu.cn/tuanwei/upload/images/20261214/dee8996dbe954ad581572cbe10190e9a.png" },
 ];
 
 export interface OverviewMilestone {

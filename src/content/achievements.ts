@@ -10,6 +10,7 @@ export interface Achievement {
   issuer: string;
   imageCaption?: string;
   imageSrc?: string;
+  imageCredit?: string;
   summary: string;
   highlights: string[];
   evidenceLabel: string;
@@ -173,6 +174,20 @@ export const achievements: Achievement[] = [
       "社团成员武旭颖、米杰以作品「智随访：辅助生殖妊娠结局全周期随访统计分析系统」参加第二届百度“秒哒杯”人工智能通识应用大赛，荣获最具潜力奖。",
     highlights: ["智随访", "武旭颖、米杰", "人工智能通识应用"],
     evidenceLabel: "秒哒杯作品展示与获奖资料",
+  },
+  {
+    id: "media-yuzhong-no1-outreach-2026",
+    title: "AI离我们究竟有多远？兰州大学人工智能学院把一堂科普课送进榆中一中",
+    date: "2026年12月14日",
+    level: "科普活动报道",
+    type: "media",
+    issuer: "兰州大学团委",
+    imageSrc: "https://tuanwei.lzu.edu.cn/tuanwei/upload/images/20261214/dee8996dbe954ad581572cbe10190e9a.png",
+    imageCredit: "图源：兰州大学团委",
+    summary: "兰州大学团委报道人工智能学院 AI 探索者联盟走进榆中一中开展科普讲座。刘璐围绕人工智能发展、机器人互动与信息核验，为高一年级师生讲解 AI 技术及其应用。",
+    highlights: ["校园科普", "机器人互动", "信息核验"],
+    evidenceLabel: "讲座结束后合影，图源：兰州大学团委",
+    evidenceUrl: "https://tuanwei.lzu.edu.cn/xueyuanfengcai/2026/1214/341796.html",
   },
   {
     id: "media-ai-school-a-rating-2026",

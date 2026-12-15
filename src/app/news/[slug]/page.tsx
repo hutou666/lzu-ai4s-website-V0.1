@@ -60,6 +60,7 @@ export default async function NewsDetailPage({ params }: Props) {
               unoptimized
               className="reading-photo"
             />
+            {item.coverCredit && <figcaption>{item.coverCredit}</figcaption>}
           </figure>
         )}
         <div className="editorial-prose">
